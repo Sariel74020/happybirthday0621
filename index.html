@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漫漫的旅行记忆 | Happy Birthday</title>
+  <meta name="description" content="漫漫的旅行记忆 — 那些走过的路，都是生命的纹理" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-text">漫 漫 的 旅 行 记 忆</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#hero" class="nav-logo">manman's journey</a>
+    <ul class="nav-links">
+      <li><a href="#map-section">地图</a></li>
+      <li><a href="#timeline-section">时间线</a></li>
+      <li><a href="#birthday-section">生日</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-subtitle">a journey of memories</div>
+    <h1 class="hero-title">漫漫的旅行记忆</h1>
+    <p class="hero-poem">那些走过的路，都是生命的纹理</p>
+    <div class="hero-line"></div>
+    <div class="countdown-container">
+      <div class="countdown-label">birthday countdown</div>
+      <div class="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-unit">days</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-unit">hours</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-mins">00</span>
+          <span class="countdown-unit">mins</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-secs">00</span>
+          <span class="countdown-unit">secs</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map-section">
+    <div class="section-header fade-in-section">
+      <span class="section-number">01</span>
+      <h2 class="section-title">走过的地方</h2>
+      <p class="section-subtitle">每一个坐标，都是一段故事</p>
+    </div>
+    <div id="map"></div>
+    <div class="map-stats fade-in-section">
+      <div class="map-stat">
+        <span class="map-stat-number" id="stat-cities">0</span>
+        <span class="map-stat-label">cities</span>
+      </div>
+      <div class="map-stat">
+        <span class="map-stat-number" id="stat-provinces">0</span>
+        <span class="map-stat-label">provinces</span>
+      </div>
+      <div class="map-stat">
+        <span class="map-stat-number">∞</span>
+        <span class="map-stat-label">memories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline-section">
+    <div class="section-header fade-in-section">
+      <span class="section-number">02</span>
+      <h2 class="section-title">旅途时间线</h2>
+      <p class="section-subtitle">按下快门的那一刻，时间便停在了那里</p>
+    </div>
+    <div class="timeline" id="timeline-list"></div>
+  </section>
+
+  <!-- Birthday Section -->
+  <section id="birthday-section">
+    <div class="birthday-message">生日快乐，漫漫</div>
+    <div class="birthday-sub">愿你的每一次出发，都有温柔的风相伴</div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-text">
+      made with <span class="footer-heart">♥</span> for manman
+      <br />
+      happybirthday0621
+    </p>
+  </footer>
+
+  <!-- City Detail Modal -->
+  <div class="modal-overlay" id="city-modal">
+    <div class="modal">
+      <button class="modal-close"></button>
+      <div class="modal-header">
+        <h3 class="modal-city-name"></h3>
+        <div class="modal-city-date"></div>
+        <p class="modal-memory"></p>
+      </div>
+      <div class="photo-section">
+        <div class="photo-carousel">
+          <div class="photo-track"></div>
+          <div class="photo-arrows">
+            <button class="photo-arrow" onclick="prevSlide()">‹</button>
+            <button class="photo-arrow" onclick="nextSlide()">›</button>
+          </div>
+        </div>
+        <div class="photo-nav"></div>
+      </div>
+      <div class="poetry-section">
+        <div class="poetry-text"></div>
+        <div class="poetry-author"></div>
+      </div>
+      <div class="audio-section">
+        <button class="audio-btn" onclick="toggleModalAudio()">▶</button>
+        <span class="audio-title"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Audio Button -->
+  <button class="global-audio-btn" title="背景音乐">
+    <div class="audio-bars">
+      <div class="audio-bar" style="height:4px"></div>
+      <div class="audio-bar" style="height:8px"></div>
+      <div class="audio-bar" style="height:6px"></div>
+      <div class="audio-bar" style="height:10px"></div>
+    </div>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
