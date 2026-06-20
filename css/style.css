@@ -1011,3 +1011,266 @@ footer {
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
 .modal::-webkit-scrollbar { width: 4px; }
+
+/* ===== NEW ADDITIONS ===== */
+
+/* Fireworks Canvas */
+#fireworks-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+/* Map Legend */
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  margin-bottom: 1em;
+  font-size: 0.85em;
+  color: #888;
+}
+.legend-item { display: flex; align-items: center; gap: 0.4em; }
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.legend-dot.visited { background: #c9a87c; }
+.legend-dot.upcoming { background: #4dabf7; }
+.legend-dot.wishlist { background: #e8e8e8; border: 1.5px dashed #aaa; }
+
+/* Wishlist Markers */
+.city-marker.wishlist .marker-dot {
+  background: transparent;
+  border: 2px dashed #aaa;
+  width: 10px; height: 10px;
+  opacity: 0.6;
+}
+.city-marker.wishlist .marker-label {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* Wish Modal */
+.wish-badge {
+  text-align: center;
+  margin-top: 1.5em;
+  padding: 0.5em 1em;
+  background: #f8f4ef;
+  border-radius: 20px;
+  font-size: 0.85em;
+  color: #c9a87c;
+}
+
+/* Stats Section */
+#stats-section {
+  padding: 6em 2em;
+  background: #faf9f7;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2em;
+  max-width: 800px;
+  margin: 2em auto 0;
+}
+.stat-card {
+  text-align: center;
+  padding: 2em 1em;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.stat-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stat-card:nth-child(2) { transition-delay: 0.1s; }
+.stat-card:nth-child(3) { transition-delay: 0.2s; }
+.stat-card:nth-child(4) { transition-delay: 0.3s; }
+.stat-icon { font-size: 2em; margin-bottom: 0.3em; }
+.stat-big-number {
+  font-size: 2.5em;
+  font-weight: 300;
+  color: #c9a87c;
+  font-family: 'Georgia', serif;
+}
+.stat-label {
+  font-size: 0.8em;
+  color: #999;
+  margin-top: 0.3em;
+  letter-spacing: 0.05em;
+}
+
+/* Letter Section */
+#letter-section {
+  padding: 6em 2em;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.letter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin: 2em auto;
+}
+
+/* Envelope */
+.envelope {
+  width: 260px;
+  height: 180px;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+  transition: transform 0.3s;
+}
+.envelope:hover { transform: scale(1.05); }
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f5e6d3, #e8d5be);
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.envelope-text {
+  color: #c9a87c;
+  font-size: 0.9em;
+  letter-spacing: 0.2em;
+}
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 50%;
+  background: linear-gradient(135deg, #e8d5be, #dcc7ad);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  z-index: 2;
+  transform-origin: top center;
+  transition: transform 0.8s ease;
+}
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+.envelope.opened .envelope-body {
+  animation: envelopeShake 0.3s ease 0.4s;
+}
+
+@keyframes envelopeShake {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+  75% { transform: translateY(3px); }
+}
+
+/* Letter Paper */
+.letter-paper {
+  width: 100%;
+  max-width: 600px;
+  max-height: 0;
+  overflow: hidden;
+  background: #fffcf5;
+  border-radius: 8px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  transition: max-height 0.8s ease, padding 0.8s ease, opacity 0.5s ease;
+  opacity: 0;
+  padding: 0 2.5em;
+}
+.letter-paper.visible {
+  max-height: 80vh;
+  padding: 2.5em;
+  opacity: 1;
+  overflow-y: auto;
+}
+.letter-content {
+  font-family: 'Georgia', 'Noto Serif SC', serif;
+  font-size: 0.95em;
+  line-height: 2;
+  color: #4a4a4a;
+}
+.letter-content p {
+  margin-bottom: 1.2em;
+  text-indent: 2em;
+}
+.letter-content .letter-greeting {
+  text-indent: 0;
+  font-weight: 500;
+  color: #333;
+}
+.letter-content .letter-signature {
+  text-indent: 0;
+  text-align: right;
+  color: #c9a87c;
+  font-style: italic;
+}
+.letter-close-btn {
+  display: block;
+  margin: 2em auto 0;
+  padding: 0.6em 2em;
+  background: transparent;
+  border: 1px solid #c9a87c;
+  color: #c9a87c;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.85em;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+}
+.letter-close-btn:hover {
+  background: #c9a87c;
+  color: #fff;
+}
+
+/* Fireworks Button */
+.fireworks-btn {
+  margin-top: 2em;
+  padding: 0.8em 2em;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.7);
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9em;
+  letter-spacing: 0.15em;
+  transition: all 0.3s;
+}
+.fireworks-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+}
+
+/* Birthday mode extras */
+.birthday-mode .birthday-message {
+  animation: birthdayGlow 2s ease infinite alternate;
+}
+@keyframes birthdayGlow {
+  from { text-shadow: 0 0 10px rgba(201,168,124,0.3); }
+  to { text-shadow: 0 0 30px rgba(201,168,124,0.6); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+  }
+  .stat-big-number { font-size: 2em; }
+  .envelope { width: 200px; height: 140px; }
+  .letter-paper.visible { padding: 1.5em; }
+  .letter-content { font-size: 0.9em; line-height: 1.8; }
+  .nav-links { display: none; }
+}

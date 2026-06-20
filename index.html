@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Fireworks Canvas (birthday special) -->
+  <canvas id="fireworks-canvas"></canvas>
+
   <!-- Loading Screen -->
   <div id="loading-screen">
     <div class="loading-text">漫 漫 的 旅 行 记 忆</div>
@@ -20,6 +23,8 @@
     <ul class="nav-links">
       <li><a href="#map-section">地图</a></li>
       <li><a href="#timeline-section">时间线</a></li>
+      <li><a href="#stats-section">足迹</a></li>
+      <li><a href="#letter-section">信</a></li>
       <li><a href="#birthday-section">生日</a></li>
     </ul>
   </nav>
@@ -67,6 +72,11 @@
       <h2 class="section-title">走过的地方</h2>
       <p class="section-subtitle">每一个坐标，都是一段故事</p>
     </div>
+    <div class="map-legend fade-in-section">
+      <span class="legend-item"><span class="legend-dot visited"></span>去过的</span>
+      <span class="legend-item"><span class="legend-dot upcoming"></span>即将出发</span>
+      <span class="legend-item"><span class="legend-dot wishlist"></span>想去的</span>
+    </div>
     <div id="map"></div>
     <div class="map-stats fade-in-section">
       <div class="map-stat">
@@ -94,10 +104,64 @@
     <div class="timeline" id="timeline-list"></div>
   </section>
 
+  <!-- Stats Section -->
+  <section id="stats-section">
+    <div class="section-header fade-in-section">
+      <span class="section-number">03</span>
+      <h2 class="section-title">漫漫的足迹</h2>
+      <p class="section-subtitle">用数字丈量走过的路</p>
+    </div>
+    <div class="stats-grid fade-in-section">
+      <div class="stat-card">
+        <div class="stat-icon">🏙️</div>
+        <div class="stat-big-number" data-target="0" id="stat-total-cities">0</div>
+        <div class="stat-label">座城市</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🗺️</div>
+        <div class="stat-big-number" data-target="0" id="stat-total-provinces">0</div>
+        <div class="stat-label">个省份</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📍</div>
+        <div class="stat-big-number" id="stat-northsouth">—</div>
+        <div class="stat-label">最北到最南</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💭</div>
+        <div class="stat-big-number" data-target="0" id="stat-wishlist">0</div>
+        <div class="stat-label">个想去的地方</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letter Section -->
+  <section id="letter-section">
+    <div class="section-header fade-in-section">
+      <span class="section-number">04</span>
+      <h2 class="section-title">一封信</h2>
+      <p class="section-subtitle">from 真真, with love</p>
+    </div>
+    <div class="letter-container fade-in-section">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-text">点击打开</div>
+        </div>
+      </div>
+      <div class="letter-paper" id="letter-paper">
+        <div class="letter-content" id="letter-content"></div>
+        <button class="letter-close-btn" id="letter-close-btn">收好这封信</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Birthday Section -->
   <section id="birthday-section">
     <div class="birthday-message">生日快乐，漫漫</div>
     <div class="birthday-sub">愿你的每一次出发，都有温柔的风相伴</div>
+    <div class="birthday-sub" style="margin-top:0.5em;opacity:0.6;font-size:0.9em;">而我，就是那阵风</div>
+    <button class="fireworks-btn" id="fireworks-btn">🎆 放烟花</button>
   </section>
 
   <!-- Footer -->
@@ -136,6 +200,19 @@
         <button class="audio-btn" onclick="toggleModalAudio()">▶</button>
         <span class="audio-title"></span>
       </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-overlay" id="wish-modal">
+    <div class="modal wish-modal">
+      <button class="modal-close" onclick="closeWishModal()"></button>
+      <div class="modal-header">
+        <h3 class="modal-city-name"></h3>
+        <div class="modal-city-date">someday...</div>
+        <p class="modal-memory"></p>
+      </div>
+      <div class="wish-badge">💭 未来的旅行</div>
     </div>
   </div>
 
