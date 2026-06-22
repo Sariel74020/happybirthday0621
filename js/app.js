@@ -296,7 +296,9 @@ function launchFireworks() {
 
 // ===== City Modal =====
 let currentAudio = null;
+let currentCity = null;
 function openCityModal(city) {
+  currentCity = city;
   const overlay = document.getElementById("city-modal");
   const modal = overlay.querySelector(".modal");
   modal.querySelector(".modal-city-name").textContent = city.fullName;
@@ -323,6 +325,28 @@ function closeCityModal() {
   document.getElementById("city-modal").classList.remove("active");
   document.body.style.overflow = "";
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  currentCity = null;
+  const btn = document.querySelector(".audio-btn");
+  if (btn) btn.textContent = "▶";
+}
+
+function toggleModalAudio() {
+  if (!currentCity) return;
+  const btn = document.querySelector(".audio-btn");
+  if (!currentAudio) {
+    currentAudio = new Audio(currentCity.music);
+    currentAudio.loop = true;
+    currentAudio.volume = 0.5;
+    // pause global audio if playing
+    if (isPlaying && globalAudio) { globalAudio.pause(); isPlaying = false; document.querySelector(".audio-bars").classList.remove("playing"); }
+  }
+  if (currentAudio.paused) {
+    currentAudio.play().catch(() => {});
+    btn.textContent = "⏸";
+  } else {
+    currentAudio.pause();
+    btn.textContent = "▶";
+  }
 }
 
 // ===== Wish Modal =====
@@ -358,8 +382,13 @@ function buildPhotoCarousel(modal, city) {
   photos.forEach((photo, i) => {
     const slide = document.createElement("div");
     slide.className = "photo-slide";
-    if (photo) slide.style.backgroundImage = `url('${photo}')`;
-    else slide.innerHTML = `<span class="photo-placeholder">将照片放入 photos/ 文件夹<br>${city.id}-${i+1}.jpg</span>`;
+    if (photo) {
+      slide.style.backgroundImage = `url('${photo}')`;
+      slide.style.cursor = "zoom-in";
+      slide.addEventListener("click", () => openLightbox(photo));
+    } else {
+      slide.innerHTML = `<span class="photo-placeholder">将照片放入 photos/ 文件夹<br>${city.id}-${i+1}.jpg</span>`;
+    }
     track.appendChild(slide);
     const dot = document.createElement("button");
     dot.className = "photo-nav-dot" + (i === 0 ? " active" : "");
@@ -367,6 +396,18 @@ function buildPhotoCarousel(modal, city) {
     navDots.appendChild(dot);
   });
   track.dataset.current = "0";
+}
+
+function openLightbox(src) {
+  const lb = document.getElementById("lightbox");
+  lb.querySelector(".lightbox-img").src = src;
+  lb.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+  document.body.style.overflow = "hidden"; // modal is still open
 }
 function goToSlide(track, navDots, index) {
   track.style.transform = `translateX(-${index * 100}%)`;
@@ -400,9 +441,13 @@ function initGlobalAudio() {
   const btn = document.querySelector(".global-audio-btn");
   const bars = btn.querySelector(".audio-bars");
   btn.addEventListener("click", () => {
-    if (!globalAudio) { globalAudio = new Audio(); globalAudio.loop = true; globalAudio.volume = 0.3; globalAudio.src = "music/default.mp3"; }
+    if (!globalAudio) { globalAudio = new Audio(); globalAudio.loop = true; globalAudio.volume = 0.3; globalAudio.src = "music/allmusic.mp3"; }
     if (isPlaying) { globalAudio.pause(); bars.classList.remove("playing"); }
-    else { globalAudio.play().catch(()=>{}); bars.classList.add("playing"); }
+    else {
+      if (currentAudio && !currentAudio.paused) { currentAudio.pause(); document.querySelector(".audio-btn").textContent = "▶"; }
+      globalAudio.play().catch(()=>{});
+      bars.classList.add("playing");
+    }
     isPlaying = !isPlaying;
   });
 }

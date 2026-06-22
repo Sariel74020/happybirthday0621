@@ -54,7 +54,7 @@ const CITIES = [
     poemAuthor: "曹操《苦寒行》",
     memory: "太行山脉的苍茫与厚重，是旅途最初的底色",
     photos: ["photos/jincheng-1.jpg", "photos/jincheng-2.jpg", "photos/jincheng-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/jincheng.mp3",
   },
   {
     id: "qingdao",
@@ -69,7 +69,7 @@ const CITIES = [
     poemAuthor: "张九龄《望月怀远》",
     memory: "栈桥的风，啤酒的香，红瓦绿树碧海蓝天",
     photos: ["photos/qingdao-1.jpg", "photos/qingdao-2.jpg", "photos/qingdao-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/qingdao.mp3",
   },
   {
     id: "zhengzhou",
@@ -84,7 +84,7 @@ const CITIES = [
     poemAuthor: "王之涣《凉州词》",
     memory: "站在中原大地，感受千年文明的脉搏",
     photos: ["photos/zhengzhou-1.jpg", "photos/zhengzhou-2.jpg", "photos/zhengzhou-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/zhengzhou.mp3",
   },
   {
     id: "xuchang",
@@ -99,7 +99,7 @@ const CITIES = [
     poemAuthor: "杜牧《赤壁》",
     memory: "曹魏故都的风骨，依然在这片土地上回响",
     photos: ["photos/xuchang-1.jpg", "photos/xuchang-2.jpg", "photos/xuchang-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/xuchang.mp3",
   },
   {
     id: "jiaozuo",
@@ -114,7 +114,7 @@ const CITIES = [
     poemAuthor: "白居易《奉和令公绿野堂种花》",
     memory: "在焦作市实验小学，第一次站上讲台，教三年级的孩子说英语。每天七点四十五打卡，紧张、忐忑、又骄傲。",
     photos: ["photos/jiaozuo-1.jpg", "photos/jiaozuo-2.jpg", "photos/jiaozuo-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/jiaozuo.mp3",
   },
   {
     id: "xian",
@@ -129,7 +129,7 @@ const CITIES = [
     poemAuthor: "孟郊《登科后》",
     memory: "长安的月光，穿越千年依旧温柔",
     photos: ["photos/xian-1.jpg", "photos/xian-2.jpg", "photos/xian-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/xian.mp3",
   },
   {
     id: "changchun",
@@ -144,7 +144,7 @@ const CITIES = [
     poemAuthor: "毛泽东《沁园春·雪》",
     memory: "四年的大学时光都在这里。春城的名字里藏着温暖，哪怕冬天也有期待",
     photos: ["photos/changchun-1.jpg", "photos/changchun-2.jpg", "photos/changchun-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/changchun.mp3",
   },
   {
     id: "jilin",
@@ -159,7 +159,7 @@ const CITIES = [
     poemAuthor: "岑参《白雪歌送武判官归京》",
     memory: "松花江畔的雾凇，是大自然写给冬天的情诗",
     photos: ["photos/jilin-1.jpg", "photos/jilin-2.jpg", "photos/jilin-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/jilin.mp3",
   },
   {
     id: "luoyang",
@@ -174,7 +174,7 @@ const CITIES = [
     poemAuthor: "刘禹锡《赏牡丹》",
     memory: "洛阳的牡丹开了千年，依然惊艳每一个到来的人",
     photos: ["photos/luoyang-1.jpg", "photos/luoyang-2.jpg", "photos/luoyang-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/luoyang.mp3",
   },
   {
     id: "beijing",
@@ -189,7 +189,7 @@ const CITIES = [
     poemAuthor: "毛泽东《清平乐·六盘山》",
     memory: "胡同里的光影，故宫角楼的黄昏，都是北京的温柔",
     photos: ["photos/beijing-1.jpg", "photos/beijing-2.jpg", "photos/beijing-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/beijing.mp3",
   },
   {
     id: "haerbin",
@@ -204,7 +204,7 @@ const CITIES = [
     poemAuthor: "毛泽东《沁园春·雪》",
     memory: "零下三十度的世界，呼出的每一口气都像在许愿",
     photos: ["photos/haerbin-1.jpg", "photos/haerbin-2.jpg", "photos/haerbin-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/haerbin.mp3",
   },
   {
     id: "hohhot",
@@ -219,7 +219,7 @@ const CITIES = [
     poemAuthor: "北朝民歌《敕勒歌》",
     memory: "草原的辽阔，让所有的烦恼都变得渺小",
     photos: ["photos/hohhot-1.jpg", "photos/hohhot-2.jpg", "photos/hohhot-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/hohhot.mp3",
   },
   {
     id: "shenyang",
@@ -234,7 +234,7 @@ const CITIES = [
     poemAuthor: "清代民谣",
     memory: "沈阳故宫的红墙金瓦，诉说着另一个王朝的故事",
     photos: ["photos/shenyang-1.jpg", "photos/shenyang-2.jpg", "photos/shenyang-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/shenyang.mp3",
   },
   {
     id: "bayuquan",
@@ -249,7 +249,7 @@ const CITIES = [
     poemAuthor: "海子",
     memory: "渤海湾的日落，把天空染成了最温柔的颜色",
     photos: ["photos/bayuquan-1.jpg", "photos/bayuquan-2.jpg", "photos/bayuquan-3.jpg"],
-    music: "music/default.mp3",
+    music: "music/bayuquan.mp3",
   },
   {
     id: "changbaishan",
@@ -264,7 +264,7 @@ const CITIES = [
     poemAuthor: "韦庄",
     memory: "即将出发，去看天池的蓝。帮我看一眼好不好？我用你的眼睛看。",
     photos: [],
-    music: "music/default.mp3",
+    music: "music/changbaishan.mp3",
     upcoming: true,
   },
   {
@@ -280,7 +280,7 @@ const CITIES = [
     poemAuthor: "近代竹枝词",
     memory: "即将出发，去迪士尼，去看魔都的霓虹。你在城堡前举着烟花棒的时候，微信会弹一条'想你了'——是我。",
     photos: [],
-    music: "music/default.mp3",
+    music: "music/allmusic.mp3",
     upcoming: true,
   },
 ];
