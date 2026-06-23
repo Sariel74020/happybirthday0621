@@ -167,7 +167,7 @@
   <!-- Footer -->
   <footer>
     <p class="footer-text">
-      made with <span class="footer-heart">♥</span> for manman
+      made with <span class="footer-heart" onclick="handleFooterHeartClick()" title="">♥</span> for manman
       <br />
       happybirthday0621
     </p>
@@ -225,6 +225,102 @@
       <div class="audio-bar" style="height:10px"></div>
     </div>
   </button>
+
+  <!-- Admin Gate (PIN) -->
+  <div class="modal-overlay" id="admin-gate">
+    <div class="modal admin-gate-inner">
+      <button class="modal-close" onclick="closeAdminAll()"></button>
+      <h3>请输入暗号</h3>
+      <input id="admin-pin" class="admin-pin-input" type="password" maxlength="4" placeholder="····"
+        onkeydown="if(event.key==='Enter') checkAdminPin()" />
+      <p id="admin-pin-error" class="admin-pin-error">暗号不对哦，再想想 ☾</p>
+      <br />
+      <button class="admin-enter-btn" onclick="checkAdminPin()">进 入</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="modal-overlay" id="admin-panel">
+    <div class="modal admin-modal">
+      <button class="modal-close" onclick="closeAdminAll()"></button>
+
+      <!-- List view -->
+      <div id="admin-list-view">
+        <div class="modal-header">
+          <h3 class="modal-city-name" style="font-size:1.2rem;letter-spacing:0.2em">旅行记录管理</h3>
+          <p class="modal-memory">在这里添加新的旅行地点和想说的话</p>
+        </div>
+        <div style="padding:1.2rem 2.5rem 2rem">
+          <div class="admin-city-list" id="admin-city-list"></div>
+          <button class="admin-add-btn" onclick="showAddForm()">＋ 添加新旅行地</button>
+        </div>
+      </div>
+
+      <!-- Form view -->
+      <div id="admin-form-view" style="display:none">
+        <div class="modal-header">
+          <h3 class="modal-city-name" style="font-size:1.2rem;letter-spacing:0.2em">添加旅行记录</h3>
+          <p class="modal-memory">填写你到过的地方，以及想说的话</p>
+        </div>
+        <form id="admin-form" onsubmit="event.preventDefault(); saveCity()" class="admin-form-scroll">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>城市名 *</label>
+              <input type="text" id="adm-name" placeholder="例：成都" required />
+            </div>
+            <div class="admin-field">
+              <label>省份 *</label>
+              <input type="text" id="adm-province" placeholder="例：四川" required />
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>显示名称（不填同城市名）</label>
+            <input type="text" id="adm-fullname" placeholder="例：四川成都" />
+          </div>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>纬度 * &nbsp;<a href="https://lbs.amap.com/tools/picker" target="_blank" style="color:var(--accent-light);font-size:0.8em">查坐标 ↗</a></label>
+              <input type="number" id="adm-lat" placeholder="30.57" step="0.001" required />
+            </div>
+            <div class="admin-field">
+              <label>经度 *</label>
+              <input type="number" id="adm-lng" placeholder="104.07" step="0.001" required />
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>旅行日期</label>
+            <input type="text" id="adm-date" placeholder="例：2026.09.15" />
+          </div>
+          <div class="admin-field">
+            <label>想起的诗句</label>
+            <input type="text" id="adm-poem" placeholder="可以不填" />
+          </div>
+          <div class="admin-field">
+            <label>诗的来源</label>
+            <input type="text" id="adm-poemauthor" placeholder="作者 《作品》" />
+          </div>
+          <div class="admin-field">
+            <label>✦ 想说的话</label>
+            <textarea id="adm-memory" rows="4" placeholder="在这个地方，你想说什么，记下来就好..."></textarea>
+          </div>
+          <div class="admin-field">
+            <label>照片文件名（逗号分隔）</label>
+            <input type="text" id="adm-photos" placeholder="chengdu-1.jpg, chengdu-2.jpg, chengdu-3.jpg" />
+            <p class="admin-hint">先把照片上传到 GitHub 的 photos/ 文件夹，再填文件名</p>
+          </div>
+          <div class="admin-field">
+            <label>音乐文件名</label>
+            <input type="text" id="adm-music" placeholder="chengdu.mp3（不填则用全局音乐）" />
+            <p class="admin-hint">先把 mp3 上传到 GitHub 的 music/ 文件夹</p>
+          </div>
+          <div class="admin-btns-row">
+            <button type="button" class="admin-btn-back" onclick="backToList()">返回列表</button>
+            <button type="submit" class="admin-btn-save">保 存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox -->
   <div id="lightbox" onclick="closeLightbox()">

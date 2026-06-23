@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Merge custom cities saved via admin panel
+  const extraCities = JSON.parse(localStorage.getItem("manman_extra") || "[]");
+  if (extraCities.length > 0) {
+    CITIES.push(...extraCities);
+    CITIES.sort((a, b) => a.order - b.order);
+  }
+
   initLoading();
   initCountdown();
   initMap();
@@ -9,6 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollAnimations();
   initNav();
   initGlobalAudio();
+
+  // Admin: open via ?admin in URL
+  if (location.search.includes("admin")) openAdminGate();
 });
 
 // ===== Loading =====
@@ -456,3 +466,142 @@ function initGlobalAudio() {
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", e => { e.preventDefault(); const t = document.querySelector(link.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth" }); });
 });
+
+// ===== Admin Panel =====
+let heartClicks = 0, heartTimer = null;
+function handleFooterHeartClick() {
+  heartClicks++;
+  clearTimeout(heartTimer);
+  heartTimer = setTimeout(() => { heartClicks = 0; }, 2000);
+  if (heartClicks >= 5) { heartClicks = 0; openAdminGate(); }
+}
+
+function openAdminGate() {
+  document.getElementById("admin-gate").classList.add("active");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("admin-pin").focus(), 300);
+}
+
+function checkAdminPin() {
+  const pin = document.getElementById("admin-pin").value;
+  if (pin === "0621") {
+    document.getElementById("admin-gate").classList.remove("active");
+    openAdminPanel();
+  } else {
+    document.getElementById("admin-pin-error").style.display = "block";
+    document.getElementById("admin-pin").value = "";
+  }
+}
+
+function openAdminPanel() {
+  renderAdminList();
+  document.getElementById("admin-list-view").style.display = "block";
+  document.getElementById("admin-form-view").style.display = "none";
+  document.getElementById("admin-panel").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAdminAll() {
+  document.getElementById("admin-gate").classList.remove("active");
+  document.getElementById("admin-panel").classList.remove("active");
+  document.getElementById("admin-pin").value = "";
+  document.getElementById("admin-pin-error").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function renderAdminList() {
+  const extras = JSON.parse(localStorage.getItem("manman_extra") || "[]");
+  const list = document.getElementById("admin-city-list");
+  list.innerHTML = "";
+  if (extras.length === 0) {
+    list.innerHTML = '<p class="admin-empty">还没有自定义地点<br>点下面的按钮添加吧</p>';
+    return;
+  }
+  extras.forEach((city, i) => {
+    const item = document.createElement("div");
+    item.className = "admin-city-item";
+    item.innerHTML = `<span>${city.fullName || city.name}  <small style="color:var(--text-muted);font-size:0.75em">${city.date || ""}</small></span><span class="adm-btns"><button onclick="showAddForm(${i})">编辑</button><button onclick="deleteCity(${i})">删除</button></span>`;
+    list.appendChild(item);
+  });
+}
+
+function showAddForm(editIndex) {
+  document.getElementById("admin-list-view").style.display = "none";
+  document.getElementById("admin-form-view").style.display = "block";
+  const form = document.getElementById("admin-form");
+  form.dataset.editIndex = editIndex !== undefined ? String(editIndex) : "";
+  if (editIndex !== undefined) {
+    const city = JSON.parse(localStorage.getItem("manman_extra") || "[]")[editIndex];
+    if (!city) return;
+    document.getElementById("adm-name").value = city.name || "";
+    document.getElementById("adm-province").value = city.province || "";
+    document.getElementById("adm-fullname").value = city.fullName || "";
+    document.getElementById("adm-lat").value = city.lat || "";
+    document.getElementById("adm-lng").value = city.lng || "";
+    document.getElementById("adm-date").value = city.date || "";
+    document.getElementById("adm-poem").value = city.poem || "";
+    document.getElementById("adm-poemauthor").value = city.poemAuthor || "";
+    document.getElementById("adm-memory").value = city.memory || "";
+    document.getElementById("adm-photos").value = (city.photos || []).map(p => p.replace("photos/", "")).join(", ");
+    document.getElementById("adm-music").value = (city.music || "").replace("music/", "");
+  } else {
+    form.reset();
+  }
+}
+
+function backToList() {
+  document.getElementById("admin-list-view").style.display = "block";
+  document.getElementById("admin-form-view").style.display = "none";
+}
+
+function saveCity() {
+  const name = document.getElementById("adm-name").value.trim();
+  const province = document.getElementById("adm-province").value.trim();
+  const lat = parseFloat(document.getElementById("adm-lat").value);
+  const lng = parseFloat(document.getElementById("adm-lng").value);
+  if (!name || !province || isNaN(lat) || isNaN(lng)) {
+    alert("城市名、省份、坐标（纬度/经度）是必填的哦");
+    return;
+  }
+  const photosRaw = document.getElementById("adm-photos").value;
+  const photos = photosRaw
+    ? photosRaw.split(",").map(p => "photos/" + p.trim()).filter(p => p !== "photos/")
+    : [];
+  const musicRaw = document.getElementById("adm-music").value.trim();
+  const music = musicRaw ? "music/" + musicRaw : "music/allmusic.mp3";
+
+  const extras = JSON.parse(localStorage.getItem("manman_extra") || "[]");
+  const maxOrder = Math.max(...CITIES.map(c => c.order), ...extras.map(c => c.order || 0), 0);
+  const editIndex = document.getElementById("admin-form").dataset.editIndex;
+  const isEdit = editIndex !== "";
+
+  const city = {
+    id: isEdit ? extras[parseInt(editIndex)].id : (name + "-" + Date.now()),
+    name,
+    province,
+    fullName: document.getElementById("adm-fullname").value.trim() || name,
+    lat, lng,
+    order: isEdit ? extras[parseInt(editIndex)].order : maxOrder + 1,
+    date: document.getElementById("adm-date").value.trim() || "旅途中",
+    poem: document.getElementById("adm-poem").value.trim() || "走过的路，都有意义",
+    poemAuthor: document.getElementById("adm-poemauthor").value.trim() || "",
+    memory: document.getElementById("adm-memory").value.trim() || "",
+    photos, music,
+  };
+
+  if (isEdit) extras[parseInt(editIndex)] = city;
+  else extras.push(city);
+
+  localStorage.setItem("manman_extra", JSON.stringify(extras));
+  closeAdminAll();
+  location.reload();
+}
+
+function deleteCity(index) {
+  if (!confirm("确定要删除这个地点吗？")) return;
+  const extras = JSON.parse(localStorage.getItem("manman_extra") || "[]");
+  extras.splice(index, 1);
+  localStorage.setItem("manman_extra", JSON.stringify(extras));
+  closeAdminAll();
+  location.reload();
+}

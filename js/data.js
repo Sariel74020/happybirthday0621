@@ -263,7 +263,7 @@ const CITIES = [
     poem: "长白山头皆冰雪，长白山下狂风恶",
     poemAuthor: "韦庄",
     memory: "即将出发，去看天池的蓝。帮我看一眼好不好？我用你的眼睛看。",
-    photos: [],
+    photos: ["photos/changbaishan-1.jpg", "photos/changbaishan-2.jpg", "photos/changbaishan-3.jpg"],
     music: "music/changbaishan.mp3",
     upcoming: true,
   },
